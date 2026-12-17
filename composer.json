@@ -14,7 +14,11 @@
 			"composer/installers": true,
 			"dealerdirect/phpcodesniffer-composer-installer": true
 		},
-		"wp-slug": "orbis-infinitewp"
+		"platform": {
+			"php": "8.3"
+		},
+		"platform-check": false,
+		"sort-packages": true
 	},
 	"require": {
 		"php": "^8.3",
@@ -22,21 +26,27 @@
 		"composer/installers": "^2.3"
 	},
 	"require-dev": {
+		"deployer/deployer": "^7.5",
 		"pronamic/wp-coding-standards": "^2.1",
 		"wp-cli/dist-archive-command": "*",
-		"wp-cli/wp-cli-bundle": "*",
-		"deployer/deployer": "^7.5"
+		"wp-cli/wp-cli-bundle": "*"
+	},
+	"extra": {
+		"wp-slug": "orbis-infinitewp"
 	},
 	"scripts": {
 		"build": [
 			"rm -rf ./build/stage-1",
-			"rm -rf ./build/orbis-infinitewp",
 			"rsync --recursive --verbose --exclude-from=.distignore --exclude=/vendor/ ./ ./build/stage-1/",
 			"composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=./build/stage-1/",
-			"rsync --recursive --verbose --exclude-from=.distignore ./build/stage-1/ ./build/orbis-infinitewp/",
+			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/orbis-infinitewp/",
 			"vendor/bin/wp i18n make-pot ./build/orbis-infinitewp/ --slug=orbis-infinitewp",
 			"vendor/bin/wp i18n make-mo ./build/orbis-infinitewp/languages/",
 			"vendor/bin/wp dist-archive ./build/orbis-infinitewp/ --plugin-dirname=orbis-infinitewp --force"
+		],
+		"deploy": [
+			"Composer\\Config::disableProcessTimeout",
+			"DEPLOYER_IMPORT=${DEPLOYER_IMPORT:-$HOME/deployer.php} vendor/bin/dep deploy"
 		],
 		"dist-archive": "wp dist-archive . --plugin-dirname=orbis-infinitewp",
 		"make-pot": [
@@ -45,6 +55,7 @@
 			"vendor/bin/wp i18n update-po ./languages/orbis-infinitewp.pot"
 		],
 		"phpcs": "vendor/bin/phpcs",
+		"phpcbf": "vendor/bin/phpcbf",
 		"qa": [
 			"@phpcs"
 		]
