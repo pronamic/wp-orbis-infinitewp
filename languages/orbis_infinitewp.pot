@@ -1,75 +1,123 @@
-# Copyright (C) 2014 Orbis Finance
-# This file is distributed under the same license as the Orbis Finance package.
+# Copyright (C) 2026 Pronamic
+# This file is distributed under the Copyright (c) Pronamic.
 msgid ""
 msgstr ""
-"Project-Id-Version: Orbis Finance 1.0.2\n"
-"Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/orbis-finance\n"
-"POT-Creation-Date: 2014-03-28 20:18:27+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2014-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: Orbis InfiniteWP 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-orbis-infinitewp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-17T12:37:40+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: orbis_infinitewp\n"
 
-#: admin/meta-box-company-finance.php:14
-msgid "Electronic billing"
+#. Plugin Name of the plugin
+#: orbis-infinitewp.php:3
+#: classes/orbis-infinitewp-admin.php:92
+msgid "Orbis InfiniteWP"
 msgstr ""
 
-#: admin/meta-box-company-finance.php:19
-msgid "Send bills electronically"
-msgstr ""
-
-#: admin/meta-box-project-finance.php:34
-msgid "Invoicable"
-msgstr ""
-
-#: admin/meta-box-project-finance.php:40
-msgid "Project is invoicable"
-msgstr ""
-
-#: admin/meta-box-project-finance.php:50
-msgid "Invoiced"
-msgstr ""
-
-#: admin/meta-box-project-finance.php:56
-msgid "Project is invoiced"
-msgstr ""
-
-#: admin/meta-box-project-finance.php:66
-msgid "Invoice Number"
-msgstr ""
-
-#: includes/company.php:9
-msgid "Company Finance"
-msgstr ""
-
-#: includes/project.php:9
-msgid "Project Finance"
-msgstr ""
-
-#: includes/project.php:108
-msgid "Invoice Number '%s' was registered on this project by %s."
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid "Orbis Finance"
-msgstr ""
-
-#. Plugin URI of the plugin/theme
+#. Plugin URI of the plugin
+#: orbis-infinitewp.php:4
 msgid "http://www.orbiswp.com/"
 msgstr ""
 
-#. Description of the plugin/theme
-msgid ""
-"The Orbis Finance plugin extends your Orbis environment with some finance "
-"features."
+#. Description of the plugin
+#: orbis-infinitewp.php:5
+msgid "The Orbis InfiniteWP plugin can check InfiniteWP sites against Orbis subscriptions."
 msgstr ""
 
-#. Author of the plugin/theme
+#. Author of the plugin
+#: orbis-infinitewp.php:11
 msgid "Pronamic"
 msgstr ""
 
-#. Author URI of the plugin/theme
+#. Author URI of the plugin
+#: orbis-infinitewp.php:12
 msgid "http://www.pronamic.eu/"
+msgstr ""
+
+#: admin/page-orbis-infinitewp.php:11
+msgid "Download JSON"
+msgstr ""
+
+#: admin/page-orbis-infinitewp.php:17
+msgid "Name"
+msgstr ""
+
+#: admin/page-orbis-infinitewp.php:18
+msgid "Orbis"
+msgstr ""
+
+#: admin/page-orbis-infinitewp.php:19
+#: classes/orbis-infinitewp-admin.php:39
+#: classes/orbis-infinitewp-admin.php:93
+#: psr-4/Admin.php:47
+#: psr-4/Frontend.php:60
+msgid "InfiniteWP"
+msgstr ""
+
+#: classes/orbis-infinitewp-admin.php:46
+msgid "Database Name"
+msgstr ""
+
+#: classes/orbis-infinitewp-admin.php:55
+msgid "Database User"
+msgstr ""
+
+#: classes/orbis-infinitewp-admin.php:64
+msgid "Database Password"
+msgstr ""
+
+#: classes/orbis-infinitewp-admin.php:73
+msgid "Database Host"
+msgstr ""
+
+#: psr-4/Admin.php:67
+#: psr-4/Frontend.php:63
+msgid "Site ID"
+msgstr ""
+
+#: psr-4/Admin.php:72
+msgid "ID of the site in InfiniteWP, used to log in to the WordPress admin through the InfiniteWP Client."
+msgstr ""
+
+#: psr-4/Admin.php:78
+#: psr-4/Frontend.php:79
+msgid "Open in InfiniteWP"
+msgstr ""
+
+#: psr-4/Frontend.php:71
+#: psr-4/Frontend.php:109
+#: psr-4/Frontend.php:110
+msgid "Log in to WordPress admin"
+msgstr ""
+
+#: psr-4/Login.php:81
+msgid "You are not allowed to log in to this site."
+msgstr ""
+
+#: psr-4/Login.php:87
+msgid "This post is not linked to a site in InfiniteWP."
+msgstr ""
+
+#. translators: %s: error message
+#: psr-4/Login.php:97
+#, php-format
+msgid "Could not read the site from the InfiniteWP database: %s"
+msgstr ""
+
+#: psr-4/Login.php:107
+msgid "The site was not found in InfiniteWP."
+msgstr ""
+
+#: psr-4/Login.php:113
+msgid "Could not sign the login URL with the InfiniteWP key of this site."
+msgstr ""
+
+#: psr-4/Plugin.php:68
+msgid "ID of the site in InfiniteWP."
 msgstr ""
