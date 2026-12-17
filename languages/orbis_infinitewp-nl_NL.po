@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl_NL\n"
+"Language-Team: Pronamic <info@pronamic.nl>\n"
+"Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-17T13:40:39+00:00\n"
+"POT-Creation-Date: 2026-12-17T12:37:40+00:00\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Orbis InfiniteWP 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/pronamic/wp-orbis-infinitewp/issues\n"
-"Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
-"Language-Team: Pronamic <info@pronamic.nl>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T12:37:40+00:00\n"
-"PO-Revision-Date: 2026-12-17T12:37:40+00:00\n"
-"Language: nl_NL\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Domain: orbis_infinitewp\n"
 
 #. Plugin Name of the plugin
@@ -44,18 +44,18 @@ msgid "Download JSON"
 msgstr "JSON downloaden"
 
 #: admin/page-orbis-infinitewp.php:17
-#~ msgid "Name"
-#~ msgstr "Naam"
+msgid "Name"
+msgstr "Naam"
 
 #: admin/page-orbis-infinitewp.php:18
-#~ msgid "Orbis"
-#~ msgstr "Orbis"
+msgid "Orbis"
+msgstr "Orbis"
 
 #: admin/page-orbis-infinitewp.php:19
 #: classes/orbis-infinitewp-admin.php:39
 #: classes/orbis-infinitewp-admin.php:93
 #: psr-4/Admin.php:47
-#: psr-4/Frontend.php:60
+#: psr-4/Frontend.php:61
 msgid "InfiniteWP"
 msgstr "InfiniteWP"
 
@@ -76,7 +76,7 @@ msgid "Database Host"
 msgstr "Databasehost"
 
 #: psr-4/Admin.php:67
-#: psr-4/Frontend.php:63
+#: psr-4/Frontend.php:64
 msgid "Site ID"
 msgstr "Site-ID"
 
@@ -85,15 +85,27 @@ msgid "ID of the site in InfiniteWP, used to log in to the WordPress admin throu
 msgstr "ID van de site in InfiniteWP, gebruikt om via de InfiniteWP Client in te loggen op de WordPress-admin."
 
 #: psr-4/Admin.php:78
-#: psr-4/Frontend.php:79
+#: psr-4/Frontend.php:80
 msgid "Open in InfiniteWP"
 msgstr "Openen in InfiniteWP"
 
-#: psr-4/Frontend.php:71
-#: psr-4/Frontend.php:109
-#: psr-4/Frontend.php:110
+#: psr-4/Frontend.php:72
 msgid "Log in to WordPress admin"
 msgstr "Inloggen op WordPress-admin"
+
+#. translators: %d: InfiniteWP site ID
+#: psr-4/Frontend.php:111
+#, php-format
+msgid "InfiniteWP site %d"
+msgstr "InfiniteWP-site %d"
+
+#: psr-4/Frontend.php:153
+msgid "Log in to the WordPress admin through InfiniteWP, without a password"
+msgstr "Log in op de WordPress-admin via InfiniteWP, zonder wachtwoord"
+
+#: psr-4/Frontend.php:154
+msgid "Log in"
+msgstr "Inloggen"
 
 #: psr-4/Login.php:81
 msgid "You are not allowed to log in to this site."

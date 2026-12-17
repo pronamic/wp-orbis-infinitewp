@@ -24,6 +24,7 @@ Orbis WordPress Installations does this for its `orbis_wp_install` post type. Fo
 *	The InfiniteWP site ID, meta `_orbis_infinitewp_site_id`, also in the REST API.
 *	An InfiniteWP meta box in the admin.
 *	An InfiniteWP card in the side column of the Orbis theme, with the site ID and buttons to log in to the WordPress admin and to open the site in InfiniteWP.
+*	An InfiniteWP badge in the "Linked to" column of the overview of Orbis WordPress Installations, through the `orbis_wordpress_installations_row_links` action.
 *	A log in button in the overview of Orbis WordPress Installations, through the `orbis_wordpress_installations_row_actions` action.
 *	The `infinitewp_id` in the `websites.json` export of Orbis WordPress Installations, through the `orbis_wordpress_installations_websites_json_item` filter.
 

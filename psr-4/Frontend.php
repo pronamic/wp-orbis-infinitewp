@@ -16,8 +16,8 @@ namespace Pronamic\Orbis\InfiniteWP;
  * Frontend class
  *
  * Adds an InfiniteWP card to the side column of the Orbis theme for posts
- * linked to an InfiniteWP site, and a log in button to the rows of the
- * Orbis WordPress Installations overview.
+ * linked to an InfiniteWP site, and an InfiniteWP badge and a log in button
+ * to the rows of the Orbis WordPress Installations overview.
  */
 final class Frontend {
 	/**
@@ -27,6 +27,7 @@ final class Frontend {
 	 */
 	public function setup(): void {
 		\add_action( 'orbis_before_side_content', $this->side_card( ... ), 20 );
+		\add_action( 'orbis_wordpress_installations_row_links', $this->row_links( ... ) );
 		\add_action( 'orbis_wordpress_installations_row_actions', $this->row_actions( ... ) );
 	}
 
@@ -87,6 +88,49 @@ final class Frontend {
 	}
 
 	/**
+	 * Row links in the overview of Orbis WordPress Installations.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return void
+	 */
+	private function row_links( $post_id ): void {
+		$post_id = (int) $post_id;
+
+		if ( ! Sites::is_supported( $post_id ) ) {
+			return;
+		}
+
+		$site_id = Sites::get_site_id( $post_id );
+
+		if ( 0 === $site_id ) {
+			return;
+		}
+
+		$title = \sprintf(
+			/* translators: %d: InfiniteWP site ID */
+			\__( 'InfiniteWP site %d', 'orbis_infinitewp' ),
+			$site_id
+		);
+
+		$panel_url = Sites::get_panel_url( $site_id );
+
+		if ( '' === $panel_url ) {
+			\printf(
+				'<span class="badge text-bg-light border" title="%s">InfiniteWP</span>',
+				\esc_attr( $title )
+			);
+
+			return;
+		}
+
+		\printf(
+			'<a class="badge text-bg-light border text-decoration-none" href="%s" target="_blank" rel="noopener noreferrer" title="%s">InfiniteWP</a>',
+			\esc_url( $panel_url ),
+			\esc_attr( $title )
+		);
+	}
+
+	/**
 	 * Row actions in the overview of Orbis WordPress Installations.
 	 *
 	 * @param int $post_id Post ID.
@@ -106,8 +150,8 @@ final class Frontend {
 		}
 
 		?>
-		<a class="btn btn-primary btn-sm" href="<?php echo \esc_url( $login_url ); ?>" target="_blank" rel="noopener noreferrer" title="<?php \esc_attr_e( 'Log in to WordPress admin', 'orbis_infinitewp' ); ?>">
-			<i class="fas fa-sign-in-alt" aria-hidden="true"></i> <span class="visually-hidden"><?php \esc_html_e( 'Log in to WordPress admin', 'orbis_infinitewp' ); ?></span>
+		<a class="btn btn-primary btn-sm" href="<?php echo \esc_url( $login_url ); ?>" target="_blank" rel="noopener noreferrer" title="<?php \esc_attr_e( 'Log in to the WordPress admin through InfiniteWP, without a password', 'orbis_infinitewp' ); ?>">
+			<i class="fas fa-sign-in-alt" aria-hidden="true"></i> <?php \esc_html_e( 'Log in', 'orbis_infinitewp' ); ?>
 		</a>
 		<?php
 	}
