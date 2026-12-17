@@ -44,10 +44,6 @@ The button links to `admin-post.php?action=orbis_infinitewp_login`, which checks
 
 Sets the InfiniteWP site ID of posts without one, when exactly one InfiniteWP site has the same URL (compared without scheme, `www.` and trailing slash). Posts that are already linked are left as they are, and a site is only linked to one post.
 
-`wp orbis-infinitewp migrate-meta <meta-key> [--dry-run]`
-
-Moves InfiniteWP site IDs from another meta key to `_orbis_infinitewp_site_id`, for example `wp orbis-infinitewp migrate-meta _orbis_wp_install_infinitewp_id` for the site IDs Orbis WordPress Installations used to store.
-
 == Installation ==
 
 
@@ -65,7 +61,7 @@ Moves InfiniteWP site IDs from another meta key to `_orbis_infinitewp_site_id`, 
 = Unreleased =
 *	InfiniteWP site ID for post types that support `orbis-infinitewp-site`, with a meta box in the admin and a card in the side column of the Orbis theme.
 *	Log in to the WordPress admin through the InfiniteWP Client, moved from Orbis WordPress Installations.
-*	`wp orbis-infinitewp link` and `wp orbis-infinitewp migrate-meta` commands.
+*	`wp orbis-infinitewp link` command.
 
 = 1.0.0 =
 *	Initial release.

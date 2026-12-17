@@ -53,28 +53,6 @@ final class CliController {
 				],
 			]
 		);
-
-		WP_CLI::add_command(
-			'orbis-infinitewp migrate-meta',
-			$this->migrate_meta( ... ),
-			[
-				'shortdesc' => 'Move InfiniteWP site IDs from another meta key to `_orbis_infinitewp_site_id`.',
-				'longdesc'  => 'For example `wp orbis-infinitewp migrate-meta _orbis_wp_install_infinitewp_id`. Only posts of post types that support `orbis-infinitewp-site` are migrated. The old meta is deleted after it is moved, also when the post already has the same site ID. Posts with another site ID are skipped.',
-				'synopsis'  => [
-					[
-						'type'        => 'positional',
-						'name'        => 'meta-key',
-						'description' => 'The meta key to move the site IDs from.',
-					],
-					[
-						'type'        => 'flag',
-						'name'        => 'dry-run',
-						'description' => 'Only report what would happen.',
-						'optional'    => true,
-					],
-				],
-			]
-		);
 	}
 
 	/**
@@ -106,11 +84,10 @@ final class CliController {
 	/**
 	 * Get posts.
 	 *
-	 * @param string[]             $post_types Post types.
-	 * @param array<string, mixed> $args       Extra query arguments.
+	 * @param string[] $post_types Post types.
 	 * @return WP_Post[]
 	 */
-	private function get_posts( array $post_types, array $args = [] ): array {
+	private function get_posts( array $post_types ): array {
 		$query = new WP_Query(
 			[
 				'post_type'              => $post_types,
@@ -121,7 +98,7 @@ final class CliController {
 				'order'                  => 'ASC',
 				'no_found_rows'          => true,
 				'update_post_term_cache' => false,
-			] + $args
+			]
 		);
 
 		return \array_values( \array_filter( $query->posts ?? [], fn( $post ) => $post instanceof WP_Post ) );
@@ -224,69 +201,6 @@ final class CliController {
 				if ( ! $dry_run ) {
 					Sites::set_site_id( $post->ID, $matches[0] );
 				}
-			}
-
-			$counts[ $action ] = ( $counts[ $action ] ?? 0 ) + 1;
-
-			WP_CLI::log( \sprintf( '[%d/%d] Post %d (%s): %s, %s', $index + 1, $total, $post->ID, $post->post_title, $action, $reason ) );
-		}
-
-		WP_CLI::success( \sprintf( '%s %d posts: %s.', $dry_run ? 'Checked' : 'Processed', $total, self::summary( $counts ) ) );
-	}
-
-	/**
-	 * Move InfiniteWP site IDs from another meta key.
-	 *
-	 * @param string[]                   $args       Positional arguments, the meta key.
-	 * @param array<string, string|bool> $assoc_args Associative arguments.
-	 * @return void
-	 */
-	private function migrate_meta( array $args, array $assoc_args ): void {
-		$dry_run  = true === ( $assoc_args['dry-run'] ?? false );
-		$meta_key = $args[0] ?? '';
-
-		if ( '' === $meta_key || '_orbis_infinitewp_site_id' === $meta_key ) {
-			WP_CLI::error( 'Give the meta key to move the site IDs from.' );
-		}
-
-		$posts = $this->get_posts(
-			$this->get_post_types( $assoc_args ),
-			[
-				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One-time migration.
-				'meta_key' => $meta_key,
-			]
-		);
-
-		$total  = \count( $posts );
-		$counts = [];
-
-		WP_CLI::log( \sprintf( '%s %d posts with %s.', $dry_run ? 'Checking' : 'Migrating', $total, $meta_key ) );
-
-		foreach ( $posts as $index => $post ) {
-			$value   = \get_post_meta( $post->ID, $meta_key, true );
-			$old     = \is_numeric( $value ) ? \absint( $value ) : 0;
-			$current = Sites::get_site_id( $post->ID );
-
-			if ( 0 === $old ) {
-				$action = 'cleaned';
-				$reason = 'no site ID in the old meta';
-			} elseif ( 0 !== $current && $current !== $old ) {
-				$action = 'skipped';
-				$reason = \sprintf( 'already linked to site %d, the old meta has site %d', $current, $old );
-			} elseif ( $current === $old ) {
-				$action = 'cleaned';
-				$reason = \sprintf( 'already linked to site %d', $current );
-			} else {
-				$action = 'migrated';
-				$reason = \sprintf( 'site %d', $old );
-
-				if ( ! $dry_run ) {
-					Sites::set_site_id( $post->ID, $old );
-				}
-			}
-
-			if ( 'skipped' !== $action && ! $dry_run && $post->ID > 0 ) {
-				\delete_post_meta( $post->ID, $meta_key );
 			}
 
 			$counts[ $action ] = ( $counts[ $action ] ?? 0 ) + 1;
